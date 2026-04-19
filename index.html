@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>restorent</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <header>
+        <h1>
+            Al Rabea Cafe
+        </h1>
+    </header>
+
+    <section id="home">
+Welcome to our restaurant!<br>
+Just let us know what you need<br>
+"Welcome to your home"<br>
+    </section>
+    
+<h2><center>Choose your order</center></h2>
+
+   <center> <select id="order" required>
+            <option value="">food</option>
+            <option>Pizza</option>
+            <option>Burger</option>
+            <option>Shawarma</option>
+            <option>Broasted Chicken</option>
+            <option>Kebab</option>
+            <option>Stuffed Grape Leaves</option>
+             </center></select>
+
+            
+<select id="Desserts" required>
+            <option value="Desserts">Desserts</option>
+            <option>Kunafeh</option>
+            <option>Baklava</option>
+            <option>Cake</option>
+            <option>Ice Cream</option>
+            <option>Chocolate Crepe</option>
+            <option>Waffle</option>
+            <option>Fruit Salad</option>
+</select>
+
+<select>
+    <option value="Cold ">Cold Drinks</option>
+<option>Orange Juice</option>
+<option>Apple Juice</option>
+<option>Coca-Cola</option>
+<option>Mango Juice</option>
+<option>Soda Water</option>
+<option>Iced Coffee</option>
+<option>Milkshake</option>
+<option>Strawberry Juice</option>
+<option>Guava Juice</option>
+<option>Kiwi Juice</option>
+<option>Pineapple Juice</option>
+<option>Mojito</option>
+</select>
+
+<select>
+<option value="Hot">Hot Drinks</option>
+<option>Coffee</option>
+<option>Tea</option>
+<option>Green Tea</option>
+<option>Tea with Milk</option>
+<option>Cappuccino</option>
+<option>Latte</option>
+<option>Espresso</option>
+<option>Turkish Coffee</option>
+<option>French Coffee</option>
+<option>Arabic Coffee</option>
+</select>
+
+
+    <section id="booking">
+        <h2>
+            One click, and your order is on the table in seconds.
+        </h2>
+<form id="bookingform">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="tel" id="phone" placeholder="Table number" required>
+<input type="text" id="nume" placeholder="Order name" required>
+<h2>
+    If you want a takeaway order, please enter your number
+     instead of table number
+</h2>
+ <input type="date" id="date" required>
+        <input type="time" id="time" required>
+<button type="submit">تأكيد الحجز</button>
+</form>
+    </section>
+   <script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let nume = document.getElementById("nume").value;
+    let phone = document.getElementById("phone").value;
+    let service = document.getElementById("service").value;
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+
+    let message =
+`Hi, I'd like to order
+
+Name: ${name}
+Number: ${phone}
+Data:${date}
+Time: ${time}`;
+ let url = "https://wa.me/9647848493004?text=" + encodeURIComponent(message);
+window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>
