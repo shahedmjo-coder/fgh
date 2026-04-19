@@ -1,6 +1,7 @@
 document.getElementById("bookingform").addEventListener("submit", function(e) {
     e.preventDefault();
 
+    
     let name = document.getElementById("name").value;
     let nume = document.getElementById("nume").value;
     let phone = document.getElementById("phone").value;
@@ -12,7 +13,13 @@ document.getElementById("bookingform").addEventListener("submit", function(e) {
     let coldDrink = document.getElementById("Cold").value;
     let hotDrink = document.getElementById("Hot").value;
 
-    let message =
+    
+    if (!name || !phone || !nume || !order || !dessert || !coldDrink || !hotDrink || !date || !time) {
+        alert("من فضلك، تأكد من ملء جميع الحقول.");
+        return;
+    }
+
+    let message = 
     `Hi, I'd like to order
 
     Name: ${name}
